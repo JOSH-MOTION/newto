@@ -1,6 +1,7 @@
 const UserModel = require('../model/usersModel');
 const { validationResult } = require('express-validator');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 const sigupController = async (req, res) => {
   try {
@@ -36,6 +37,9 @@ const sigupController = async (req, res) => {
   }
 };
 
+
+
+
 const siginController = async (req, res) => {
   // Implementation for sign-in controller
 const errors = validationResult(req);
@@ -56,8 +60,13 @@ const isMatch = await bcrypt.compare(password, user.password);
 if (!isMatch) {
   return res.status(400).json({ message: 'Invalid email or password' }); 
 }
+
+const token = jwt.sign(
+  { userId: user._id, email: user.email }, 'your_jwt_secret_key',
+{ expiresIn: '1h' })
+   
 // respond with success
-return res.json({ message: 'User signed in successfully', data: {name: user.name , email: user.email} });
+return res.json({ message: 'User signed in successfully', data: {name: user.name , email: user.email}, token: token });
 
 } catch (error) {
   console.error(error);

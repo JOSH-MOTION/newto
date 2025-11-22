@@ -6,12 +6,13 @@ const {
 } = require("../controllers/bankController");
 
 const express = require("express");
+const isAuth = require("../middleware/isAuth");
 
 const router = express.Router();
 
 
 // ✅ Retrieve all banks
-router.get("/banks", retrieveBanksController);
+router.get("/banks", isAuth  ,retrieveBanksController);
 
 // ✅ Create a new bank
 router.post("/banks", createBanksController);
